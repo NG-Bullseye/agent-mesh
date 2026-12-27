@@ -5,5 +5,6 @@
 set -euo pipefail
 cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
 [ -x .venv/bin/python ] || "${PYTHON:-python3}" -m venv .venv
-.venv/bin/pip install -q -e .
+.venv/bin/pip install -q --require-hashes --no-deps -r requirements.lock
+.venv/bin/pip install -q --no-deps -e .
 echo "bootstrap ok: $(pwd)"
